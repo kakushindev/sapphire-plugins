@@ -1,8 +1,7 @@
 {
 	"extends": "@sapphire/ts-config",
 	"compilerOptions": {
-		"verbatimModuleSyntax": false,
-		"importHelpers": true,
-		"noEmitHelpers": true
+		"skipLibCheck": true,
+		"verbatimModuleSyntax": false
 	}
 }

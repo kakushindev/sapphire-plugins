@@ -2,7 +2,6 @@ import { ChatInputCommandDeniedPayload, Events, Listener } from "@sapphire/frame
 import { ApplyOptions } from "@sapphire/decorators";
 import { EmbedBuilder } from "discord.js";
 
-// @ts-expect-error-next-line
 @ApplyOptions<Listener.Options>({
     event: Events.ChatInputCommandDenied
 })

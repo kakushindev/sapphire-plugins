@@ -1,9 +1,26 @@
-/* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type, @typescript-eslint/no-base-to-string */
+/* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type */
 import type { MessageContextMenuInteractionCommandContext } from "./MessageContextMenuInteractionCommandContext.js";
 import type { UserContextMenuInteractionCommandContext } from "./UserContextMenuInteractionCommandContext.js";
-import type { CommandInteractionCommandContext } from "./CommandInteractionCommandContext";
-import type { MessageCommandContext } from "./MessageCommandContext";
-import { BaseInteraction, ChatInputCommandInteraction, CommandInteraction, ContextMenuCommandInteraction, GuildMember, type InteractionReplyOptions, Message, MessageContextMenuCommandInteraction, type MessageCreateOptions, MessagePayload, UserContextMenuCommandInteraction } from "discord.js";
+import type { CommandInteractionCommandContext } from "./CommandInteractionCommandContext.js";
+import type { MessageCommandContext } from "./MessageCommandContext.js";
+import {
+    BaseInteraction,
+    ChatInputCommandInteraction,
+    CommandInteraction,
+    ContextMenuCommandInteraction,
+    GuildMember,
+    type InteractionCallbackResponse,
+    type InteractionReplyOptions,
+    Message,
+    MessageContextMenuCommandInteraction,
+    type MessageCreateOptions,
+    MessageFlags,
+    MessageFlagsBitField,
+    type MessageFlagsResolvable,
+    MessagePayload,
+    type SendableChannels,
+    UserContextMenuCommandInteraction
+} from "discord.js";
 import type { Args } from "@sapphire/framework";
 import { cast } from "@sapphire/utilities";
 
@@ -96,34 +113,21 @@ export class CommandContext {
     public async send(options: InteractionReplyOptions | MessageCreateOptions | MessagePayload | string, fetchReply?: true): Promise<Message>;
     public async send(options: InteractionReplyOptions | MessageCreateOptions | MessagePayload | string, fetchReply = false) {
         if (this.isCommandInteractionContext()) {
-            if (this.isCommand()) {
-                if (this.deferred && !this.replied) {
-                    return this.editReply(cast<InteractionReplyOptions | MessagePayload | string>(options));
-                }
-                if (this.replied) {
-                    return this.followUp(typeof options === "string"
-                        ? cast<InteractionReplyOptions>({ content: options, ephemeral: this.ephemeral ?? false })
-                        : cast<InteractionReplyOptions>({ ...options, ephemeral: this.ephemeral ?? false }));
-                }
+            if (this.deferred && !this.replied) {
+                return this.editReply(cast<InteractionReplyOptions | MessagePayload | string>(options));
             }
 
-            if (this.isContextCommandContext()) {
-                if (this.deferred && !this.replied) {
-                    return this.editReply(cast<InteractionReplyOptions | MessagePayload | string>(options));
-                }
-                if (this.replied) {
-                    return this.followUp(typeof options === "string"
-                        ? cast<InteractionReplyOptions>({ content: options, ephemeral: this.ephemeral ?? false })
-                        : cast<InteractionReplyOptions>({ ...options, ephemeral: this.ephemeral ?? false }));
-                }
+            const payload = typeof options === "string" ? { content: options } : cast<InteractionReplyOptions>(options instanceof MessagePayload ? options.options : options);
+            if (this.replied) {
+                const flags = new MessageFlagsBitField(cast<MessageFlagsResolvable>(payload.flags ?? 0));
+                if (this.ephemeral) flags.add(MessageFlags.Ephemeral);
+                return this.followUp(cast<InteractionReplyOptions>({ ...payload, ephemeral: undefined, flags: flags.bitfield }));
             }
 
-            const msg = await this.reply(typeof options === "string"
-                ? cast<InteractionReplyOptions>({ content: options, fetchReply })
-                : cast<InteractionReplyOptions>({ ...options, fetchReply }));
-            return msg;
+            const response = await this.reply({ ...payload, withResponse: fetchReply });
+            return fetchReply ? cast<InteractionCallbackResponse>(response).resource!.message! : response;
         }
 
-        return this.channel!.send(cast<MessageCreateOptions | MessagePayload | string>(options));
+        return cast<SendableChannels>(this.channel).send(cast<MessageCreateOptions | MessagePayload | string>(options));
     }
 }

@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type */
 import { MessageContextMenuInteractionCommandContext } from "./Structures/MessageContextMenuInteractionCommandContext.js";
 import { UserContextMenuInteractionCommandContext } from "./Structures/UserContextMenuInteractionCommandContext.js";
-import { CommandInteractionCommandContext } from "./Structures/CommandInteractionCommandContext";
-import { MessageCommandContext } from "./Structures/MessageCommandContext";
+import { CommandInteractionCommandContext } from "./Structures/CommandInteractionCommandContext.js";
+import { MessageCommandContext } from "./Structures/MessageCommandContext.js";
 import type { CommandContext } from "./Structures/CommandContext.js";
 import { type ChatInputCommandInteraction, type Message, type MessageContextMenuCommandInteraction, UserContextMenuCommandInteraction } from "discord.js";
 import { LoaderPieceContext, Precondition } from "@sapphire/framework";

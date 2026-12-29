@@ -1,7 +1,17 @@
 /* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type */
-import { CommandContext } from "./CommandContext";
-import type { APIMessage, ChatInputCommandInteraction, ContextMenuCommandInteraction, InteractionDeferReplyOptions, InteractionReplyOptions, Message, MessagePayload } from "discord.js";
+import { CommandContext } from "./CommandContext.js";
+import type {
+    APIMessage,
+    ChatInputCommandInteraction,
+    ContextMenuCommandInteraction,
+    InteractionDeferReplyOptions,
+    InteractionEditReplyOptions,
+    InteractionReplyOptions,
+    Message,
+    MessagePayload
+} from "discord.js";
 import type { Args } from "@sapphire/framework";
+import { cast } from "@sapphire/utilities";
 
 export class BaseInteractionCommandContext extends CommandContext {
     declare protected readonly data: { context: ChatInputCommandInteraction | ContextMenuCommandInteraction };
@@ -81,7 +91,7 @@ export class BaseInteractionCommandContext extends CommandContext {
         return this.data.context.command;
     }
 
-    public deferReply(options?: InteractionDeferReplyOptions | undefined) {
+    public deferReply(options?: InteractionDeferReplyOptions) {
         return this.data.context.deferReply(options);
     }
 
@@ -90,7 +100,7 @@ export class BaseInteractionCommandContext extends CommandContext {
     }
 
     public editReply(options: InteractionReplyOptions | MessagePayload | string): Promise<APIMessage | Message> {
-        return this.data.context.editReply(options);
+        return this.data.context.editReply(cast<InteractionEditReplyOptions | MessagePayload | string>(options));
     }
 
     public fetchReply() {
@@ -101,8 +111,8 @@ export class BaseInteractionCommandContext extends CommandContext {
         return this.data.context.deleteReply();
     }
 
-    public showModal(modal: Parameters<ChatInputCommandInteraction["showModal"]>["0"]): Promise<void> {
-        return this.data.context.showModal(modal);
+    public async showModal(modal: Parameters<ChatInputCommandInteraction["showModal"]>["0"]): Promise<void> {
+        await this.data.context.showModal(modal);
     }
 
     public followUp(options: InteractionReplyOptions | MessagePayload | string) {

@@ -1,7 +1,20 @@
 /* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type */
-import { CommandContext } from "./CommandContext";
-import type { AwaitReactionsOptions, Collection, EmojiIdentifierResolvable, Message, MessageEditOptions, MessagePayload, MessageReaction, MessageReplyOptions, ReactionCollectorOptions, StartThreadOptions } from "discord.js";
+import { CommandContext } from "./CommandContext.js";
+import type {
+    APIMessage,
+    AwaitReactionsOptions,
+    Collection,
+    EmojiIdentifierResolvable,
+    Message,
+    MessageEditOptions,
+    MessagePayload,
+    MessageReaction,
+    MessageReplyOptions,
+    ReactionCollectorOptions,
+    StartThreadOptions
+} from "discord.js";
 import type { Args } from "@sapphire/framework";
+import { cast } from "@sapphire/utilities";
 
 export class MessageCommandContext<Cached extends boolean = boolean> extends CommandContext {
     declare protected readonly data: { args?: Args; context: Message<Cached> };
@@ -109,11 +122,11 @@ export class MessageCommandContext<Cached extends boolean = boolean> extends Com
         return this.data.context.cleanContent;
     }
 
-    public createReactionCollector(options?: ReactionCollectorOptions | undefined) {
+    public createReactionCollector(options?: ReactionCollectorOptions) {
         return this.data.context.createReactionCollector(options);
     }
 
-    public awaitReactions(options?: AwaitReactionsOptions | undefined): Promise<Collection<string, MessageReaction>> {
+    public awaitReactions(options?: AwaitReactionsOptions): Promise<Collection<string, MessageReaction>> {
         return this.data.context.awaitReactions(options);
     }
 
@@ -194,6 +207,6 @@ export class MessageCommandContext<Cached extends boolean = boolean> extends Com
     }
 
     public equals(message: Message, rawData: unknown) {
-        return this.data.context.equals(message, rawData);
+        return this.data.context.equals(message, cast<APIMessage>(rawData));
     }
 }

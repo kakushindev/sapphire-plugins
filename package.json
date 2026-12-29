@@ -22,25 +22,29 @@
   ],
   "scripts": {
     "compile": "turbo run build",
-    "clean": "rimraf \"packages/**/dist\" \"packages/**/.turbo\"",
+    "clean": "rimraf --glob \"packages/*/dist\" \"packages/*/.turbo\"",
     "docs": "typedoc",
     "format": "turbo run format",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
-    "release": "turbo run build && changeset version && changeset publish"
+    "release": "turbo run build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.26.2",
-    "@sapphire/ts-config": "^5.0.0",
-    "@types/node": "^20.9.0",
-    "rimraf": "5.0.5",
-    "turbo": "latest",
-    "typedoc": "^0.25.3",
-    "typedoc-plugin-djs-links": "^2.1.1",
-    "typedoc-plugin-mdn-links": "^3.1.0"
+    "@changesets/cli": "^3.2.0",
+    "@sapphire/ts-config": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "rimraf": "^6.1.6",
+    "turbo": "^2.11.17",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-mdn-links": "^5.1.1",
+    "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=7.0.0"
-  }
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@12.31.0"
 }

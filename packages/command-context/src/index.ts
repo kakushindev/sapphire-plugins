@@ -1,8 +1,8 @@
-import "tslib";
-export * from "./lib/Structures/UserContextMenuInteractionCommandContext";
-export * from "./lib/Structures/BaseCommandInteractionCommandContext";
-export * from "./lib/Structures/CommandInteractionCommandContext";
-export * from "./lib/Structures/MessageCommandContext";
-export * from "./lib/Structures/CommandContext";
-export * from "./lib/ContextPrecondition";
-export * from "./lib/ContextCommand";
+export * from "./lib/Structures/MessageContextMenuInteractionCommandContext.js";
+export * from "./lib/Structures/UserContextMenuInteractionCommandContext.js";
+export * from "./lib/Structures/BaseCommandInteractionCommandContext.js";
+export * from "./lib/Structures/CommandInteractionCommandContext.js";
+export * from "./lib/Structures/MessageCommandContext.js";
+export * from "./lib/Structures/CommandContext.js";
+export * from "./lib/ContextPrecondition.js";
+export * from "./lib/ContextCommand.js";

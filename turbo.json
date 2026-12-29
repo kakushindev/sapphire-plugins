@@ -1,15 +1,19 @@
 {
-	"$schema": "https://turborepo.org/schema.json",
-	"pipeline": {
+	"$schema": "https://turborepo.com/schema.json",
+	"globalDependencies": [".oxfmtrc.json", ".oxlintrc.json", "tsconfig.base.json"],
+	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
 			"outputs": ["dist/**"]
+		},
+		"format": {
+			"cache": false
 		},
 		"lint": {
 			"outputs": []
 		},
 		"lint:fix": {
-			"outputs": []
+			"cache": false
 		},
 		"prepareForRelease": {
 			"dependsOn": ["^build"],

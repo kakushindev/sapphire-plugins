@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/consistent-type-imports, multiline-comment-style */
-import { CommandContext, ContextPrecondition } from "../../src/index";
+import { CommandContext, ContextPrecondition } from "../../src/index.js";
 import type { Precondition } from "@sapphire/framework";
 import { ApplyOptions } from "@sapphire/decorators";
 
-// @ts-expect-error-next-line
 @ApplyOptions<Precondition.Options>({
     name: "isAdministrator"
 })

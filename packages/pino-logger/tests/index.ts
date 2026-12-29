@@ -1,9 +1,9 @@
-import { token } from "./auth";
+import { token } from "./auth.js";
 import { SapphireClient, SapphireClientOptions } from "@sapphire/framework";
 import { IntentsBitField } from "discord.js";
 import { join } from "node:path";
 
-import "../src/register";
+import "../src/register.js";
 
 class TestClient extends SapphireClient {
     public constructor(clientOptions?: SapphireClientOptions) {
@@ -27,7 +27,7 @@ class TestClient extends SapphireClient {
                 }
             },
             loadMessageCommandListeners: true,
-            baseUserDirectory: join(__dirname),
+            baseUserDirectory: join(import.meta.dirname),
             ...clientOptions
         });
     }

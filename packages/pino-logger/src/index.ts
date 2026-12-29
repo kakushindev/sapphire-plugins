@@ -1,2 +1,1 @@
-import "tslib";
-export * from "./lib/PinoLogger";
+export * from "./lib/PinoLogger.js";
