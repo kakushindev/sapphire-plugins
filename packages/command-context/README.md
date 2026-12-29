@@ -9,23 +9,26 @@
 
 </div>
 
+# Requirements
+- Node.js 24 or newer
+- ESM only: load it with `import`, there is no CommonJS build
+
 # Installation 
 ```
-npm install @sapphire/framework@next discord.js @sapphire/utilities @kakushin/command-context
+npm install @sapphire/framework discord.js @sapphire/utilities @kakushin/command-context
 ```
+
+The examples below also use `@sapphire/decorators`, install it as well if you want to use `@ApplyOptions`.
 
 # Example `ContextCommand`
 ```ts
 import { ApplicationCommandRegistry, Command, RegisterBehavior } from "@sapphire/framework";
-import { CommandContext } from "@kakushin/command-context";
+import { CommandContext, ContextCommand } from "@kakushin/command-context";
 import { ApplyOptions } from "@sapphire/decorators";
 
 @ApplyOptions<Command.Options>({
     name: "ping",
-    description: "A ping command.",
-    chatInputCommand: {
-        register: true
-    }
+    description: "A ping command."
 })
 
 export class PingCommand extends ContextCommand {
@@ -59,7 +62,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 
 export class isAdministrator extends ContextPrecondition {
     public contextRun(context: CommandContext) {
-        return context.member!.id === context.guild ? .ownerId ? this.ok() : this.error({
+        return context.member!.id === context.guild?.ownerId ? this.ok() : this.error({
             message: "You are not the administrator."
         });
     }

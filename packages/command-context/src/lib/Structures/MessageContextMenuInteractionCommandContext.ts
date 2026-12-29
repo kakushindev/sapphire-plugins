@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/consistent-type-imports, @typescript-eslint/explicit-function-return-type */
-import { BaseInteractionCommandContext } from "./BaseCommandInteractionCommandContext";
+import { BaseInteractionCommandContext } from "./BaseCommandInteractionCommandContext.js";
 import type { MessageContextMenuCommandInteraction } from "discord.js";
 import type { Args } from "@sapphire/framework";
 

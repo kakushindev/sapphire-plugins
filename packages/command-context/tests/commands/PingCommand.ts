@@ -1,9 +1,9 @@
-import { CommandContext, ContextCommand } from "../../src/index";
-import { guildIds } from "../auth";
+import { CommandContext, ContextCommand } from "../../src/index.js";
+import { guildIds } from "../auth.js";
 import { ApplicationCommandRegistry, Command, RegisterBehavior } from "@sapphire/framework";
 
 export class PingCommand extends ContextCommand {
-    public constructor(context: Command.Context) {
+    public constructor(context: Command.LoaderContext) {
         super(context, {
             name: "ping",
             description: "A ping command."

@@ -9,6 +9,11 @@
 
 </div>
 
+# Requirements
+- Node.js 24 or newer.
+- An ES module project: this package is ESM-only, so load it with `import` from an `.mjs` file or a package with `"type": "module"`.
+- `@sapphire/framework` 6 and `discord.js` 14.
+
 # Instalation 
 ```
 npm install @sapphire/framework discord.js @kakushin/pino-logger
@@ -16,8 +21,8 @@ npm install @sapphire/framework discord.js @kakushin/pino-logger
 
 # Example
 ```ts
-import { SapphireClient, SapphireClientOptions } from "@sapphire/framework";
-import { Intents } from "discord.js";
+import { SapphireClient, type SapphireClientOptions } from "@sapphire/framework";
+import { IntentsBitField } from "discord.js";
 import { join } from "node:path";
 import "@kakushin/pino-logger/register";
 
@@ -26,7 +31,7 @@ class TestClient extends SapphireClient {
         super({
             fetchPrefix: () => "t!",
             intents: [
-                Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES
+                IntentsBitField.Flags.Guilds, IntentsBitField.Flags.GuildMessages, IntentsBitField.Flags.MessageContent
             ],
             logger: {
                 pino: {
@@ -34,7 +39,7 @@ class TestClient extends SapphireClient {
                 }
             },
             loadMessageCommandListeners: true,
-            baseUserDirectory: join(__dirname),
+            baseUserDirectory: join(import.meta.dirname),
             ...clientOptions
         });
     }
@@ -43,8 +48,8 @@ class TestClient extends SapphireClient {
 
 # Example with pino-pretty
 ```ts
-import { SapphireClient, SapphireClientOptions } from "@sapphire/framework";
-import { Intents } from "discord.js";
+import { SapphireClient, type SapphireClientOptions } from "@sapphire/framework";
+import { IntentsBitField } from "discord.js";
 import { join } from "node:path";
 import "@kakushin/pino-logger/register";
 
@@ -53,7 +58,7 @@ class TestClient extends SapphireClient {
         super({
             fetchPrefix: () => "t!",
             intents: [
-                Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES
+                IntentsBitField.Flags.Guilds, IntentsBitField.Flags.GuildMessages, IntentsBitField.Flags.MessageContent
             ],
             logger: {
                 pino: {
@@ -70,7 +75,7 @@ class TestClient extends SapphireClient {
                 }
             },
             loadMessageCommandListeners: true,
-            baseUserDirectory: join(__dirname),
+            baseUserDirectory: join(import.meta.dirname),
             ...clientOptions
         });
     }

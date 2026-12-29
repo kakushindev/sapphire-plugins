@@ -1,9 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
-import { Listener } from "@sapphire/framework";
+import { Events, Listener } from "@sapphire/framework";
 
-// @ts-expect-error-next-line
 @ApplyOptions<Listener.Options>({
-    name: "ready"
+    name: "ready",
+    event: Events.ClientReady
 })
 
 export class ready extends Listener {
