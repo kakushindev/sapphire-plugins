@@ -7,6 +7,10 @@ on:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   release:
     name: Release
@@ -26,16 +30,7 @@ jobs:
           node-version-file: .node-version
           check-latest: true
           cache: "pnpm"
-          registry-url: https://registry.npmjs.org/
 
-      - name: Creating .npmrc
-        run: |
-          cat << EOF > "$HOME/.npmrc"
-            //registry.npmjs.org/:_authToken=${NPM_TOKEN}
-          EOF
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -47,5 +42,3 @@ jobs:
           publish-script: pnpm release
           commit-message: "chore(version): bump packages for new release"
           pr-title: "chore(release): publish"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
